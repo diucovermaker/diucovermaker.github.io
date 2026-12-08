@@ -303,7 +303,7 @@ function draw(){if(!ctx)return;canvas2.hidden=type!=='project';const info=$('#pa
  if(type==='project'){const d=drafts.project;drawProjectCover(d);watermark(d.department);const main=[canvas,ctx];[canvas,ctx]=[canvas2,ctx2];try{drawProjectDeclaration(d)}finally{[canvas,ctx]=main}return}
  if(type==='index'){drawIndex();watermark('');return}if(isAssignmentEvaluation()){drawAssignmentEvaluation(drafts.assignment);watermark(drafts.assignment.department);return}
  ctx.setTransform(canvas.width/210,0,0,canvas.height/297,0,0);rect(0,0,210,297,'#fff');
- const d=drafts[type]||{},blue='#3074c5',navy='#005477',green='#47782b',red='#d50000',black='#080808';
+ const d=drafts[type]||{},blue='#3074c5',navy='#005477',black='#080808',plain=type==='lab',k=plain?1.15:1,green=plain?black:'#47782b',red=plain?black:'#d50000';
  border(10,9.2,190,278.6,blue,1.4);border(11.35,10.55,187.3,275.9,blue,.32);
  // Header matches the provided example: original wordmark, university and department.
  const lw=91,lh=lw*265/1000;if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,105-lw/2,22,lw,lh);
@@ -315,16 +315,16 @@ function draw(){if(!ctx)return;canvas2.hidden=type!=='project';const info=$('#pa
  function layout(render){let y=0;
  const put=(str,x,yy,fs,w,c,al)=>{if(render)text(str,x,yy,fs,w,c,al)};
  function labeledBox(str,fs,color,weight,paddingX,paddingY,fontFamily=serif){const lines=referenceLines(str,168-paddingX*2,fs,weight);ctx.font=weight+' '+fs+'px '+fontFamily;let w=Math.min(168,Math.max(...lines.map(l=>ctx.measureText(l).width))+paddingX*2),h=lines.length*fs*1.15+paddingY*2;if(render){rounded(105-w/2,y,w,h);lines.forEach((l,i)=>{if(fontFamily===serif)text(l,105,y+paddingY+i*fs*1.15,fs,weight,color,'center');else{ctx.font=weight+' '+fs+'px '+fontFamily;ctx.textBaseline='top';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(l,105,y+paddingY+i*fs*1.15)}})}y+=h;}
- labeledBox(heading,4.8,red,'bold',2,2.4,'Arial, sans-serif');y+=6.8;
- function course(label,value){const ls=referenceLines(label+' '+(value||'—'),158,4.2,'bold');ls.forEach((l,i)=>put(l,26,y+i*5.4,4.2,'bold',green,'left'));y+=ls.length*5.4}
+ labeledBox(heading,4.8*k,red,'bold',2,2.4,'Arial, sans-serif');y+=6.8;
+ function course(label,value){const ls=referenceLines(label+' '+(value||'—'),158,4.2*k,'bold');ls.forEach((l,i)=>put(l,26,y+i*5.4*k,4.2*k,'bold',green,'left'));y+=ls.length*5.4*k}
  course('Course Code:',d.courseCode);course('Course Title:',d.courseTitle);if(type==='lab'){course('Experiment No:',d.experimentNo);course('Experiment Name:',d.experimentName)}y+=7.8;
  if(type==='assignment'){labeledBox(d.topic||'Enter your topic',4.15,navy,'bold',2,2.1);y+=7.5}
- function table(title,entries){put(title,105,y,4.2,'bold',black,'center');y+=9.1;let x=53.5,w=103,labelW=34;
- for(const [label,value,minh] of entries){let ls=referenceLines(value,w-labelW-4,4.1),h=Math.max(minh,ls.length*4.75+2.2);if(render){rect(x,y,labelW,h,'#d3e5f0');border(x,y,w,h,black,.15);rect(x+labelW,y,.15,h,black);put(label,x+labelW/2,y+(h-4.2)/2,4.2,'bold',black,'center');ls.forEach((l,i)=>put(l,x+labelW+(w-labelW)/2,y+(h-ls.length*4.75)/2+i*4.75,4.1,'normal',black,'center'))}y+=h}}
+ function table(title,entries){put(title,105,y,4.2*k,'bold',black,'center');y+=9.1*k;let x=53.5,w=103,labelW=34,lh=4.75*k;
+ for(const [label,value,minh] of entries){let ls=referenceLines(value,w-labelW-4,4.1*k),h=Math.max(minh*k,ls.length*lh+2.2);if(render){rect(x,y,labelW,h,'#d3e5f0');border(x,y,w,h,black,.15);rect(x+labelW,y,.15,h,black);put(label,x+labelW/2,y+(h-4.2*k)/2,4.2*k,'bold',black,'center');ls.forEach((l,i)=>put(l,x+labelW+(w-labelW)/2,y+(h-ls.length*lh)/2+i*lh,4.1*k,'normal',black,'center'))}y+=h}}
  table('Submitted By',[['Name',d.studentName,8.8],['ID',d.studentId,9.3],['Section',d.section,8.1],['Semester',[d.semester,d.year].filter(Boolean).join(' '),9.5],['Department',tableDepartment(d.submittedDepartment),10.6]]);y+=10.3;
  table('Submitted To',[['Name',d.submittedToName,8.8],['Designation',d.designation,9.5],['Department',tableDepartment(d.submittedToDepartment),10.6]]);y+=12;
- const val=(d.submissionDate||'').split('-').reverse().join('.')||'—';ctx.font='normal 4.15px '+serif;const label='Date of Submission: ',a=ctx.measureText(label).width,b=ctx.measureText(val).width,ww=a+b+5;
- if(render){rounded(105-ww/2,y,ww,10.5);put(label,105-ww/2+2.5,y+2.8,4.15,'normal',red,'left');put(val,105-ww/2+2.5+a,y+2.8,4.15,'normal',black,'left')}y+=10.5;return y}
+ const val=(d.submissionDate||'').split('-').reverse().join('.')||'—';const ds=4.15*k,dw=plain?'bold':'normal';ctx.font=dw+' '+ds+'px '+serif;const label='Date of Submission: ',a=ctx.measureText(label).width,b=ctx.measureText(val).width,ww=a+b+5,dh=10.5*k;
+ if(render){rounded(105-ww/2,y,ww,dh);put(label,105-ww/2+2.5,y+(dh-ds)/2,ds,dw,red,'left');put(val,105-ww/2+2.5+a,y+(dh-ds)/2,ds,dw,black,'left')}y+=dh;return y}
  let height=layout(false),scale=Math.min(1,(271-base)/height);ctx.save();ctx.translate(105*(1-scale),base);ctx.scale(scale,scale);layout(true);ctx.restore();
   watermark(d.department);
 }
