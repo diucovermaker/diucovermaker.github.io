@@ -297,7 +297,7 @@ function drawProjectDeclaration(d){
  for(let r=0;r<rows;r++){const top=y+r*rh;if(r===0){border(gx,top,gw,rh,black,.25);student(0,gx,gw,top)}else{for(let c=0;c<2;c++){const i=1+(r-1)*2+c;border(gx+c*gw/2,top,gw/2,rh,black,.25);if(i<n)student(i,gx+c*gw/2,gw/2,top)}}}
 }
 function draw(){if(!ctx)return;canvas2.hidden=type!=='project';const info=$('#page-info');if(info)info.textContent=type==='project'?'Portrait · 2 pages':'Portrait · Single page';
- if(type==='project'){const d=drafts.project;drawProjectCover(d);const main=[canvas,ctx];[canvas,ctx]=[canvas2,ctx2];try{drawProjectDeclaration(d)}finally{[canvas,ctx]=main}return}
+ if(type==='project'){const d=drafts.project;drawProjectCover(d);watermark(d.department);const main=[canvas,ctx];[canvas,ctx]=[canvas2,ctx2];try{drawProjectDeclaration(d)}finally{[canvas,ctx]=main}return}
  if(type==='index'){drawIndex();watermark('');return}if(isAssignmentEvaluation()){drawAssignmentEvaluation(drafts.assignment);watermark(drafts.assignment.department);return}
  ctx.setTransform(canvas.width/210,0,0,canvas.height/297,0,0);rect(0,0,210,297,'#fff');
  const d=drafts[type]||{},blue='#3074c5',navy='#005477',green='#47782b',red='#d50000',black='#080808';
