@@ -315,7 +315,7 @@ function draw(){if(!ctx)return;canvas2.hidden=type!=='project';const info=$('#pa
  function layout(render){let y=0;
  const put=(str,x,yy,fs,w,c,al)=>{if(render)text(str,x,yy,fs,w,c,al)};
  function labeledBox(str,fs,color,weight,paddingX,paddingY,fontFamily=serif){const lines=referenceLines(str,168-paddingX*2,fs,weight);ctx.font=weight+' '+fs+'px '+fontFamily;let w=Math.min(168,Math.max(...lines.map(l=>ctx.measureText(l).width))+paddingX*2),h=lines.length*fs*1.15+paddingY*2;if(render){rounded(105-w/2,y,w,h);lines.forEach((l,i)=>{if(fontFamily===serif)text(l,105,y+paddingY+i*fs*1.15,fs,weight,color,'center');else{ctx.font=weight+' '+fs+'px '+fontFamily;ctx.textBaseline='top';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(l,105,y+paddingY+i*fs*1.15)}})}y+=h;}
- labeledBox(heading,4.8*k,red,'bold',2,2.4,'Arial, sans-serif');y+=6.8;
+ labeledBox(plain?heading.toUpperCase():heading,4.8*k,red,'bold',2,2.4,'Arial, sans-serif');y+=6.8;
  function course(label,value){const ls=referenceLines(label+' '+(value||'—'),158,4.2*k,'bold');ls.forEach((l,i)=>put(l,26,y+i*5.4*k,4.2*k,'bold',green,'left'));y+=ls.length*5.4*k}
  course('Course Code:',d.courseCode);course('Course Title:',d.courseTitle);if(type==='lab'){course('Experiment No:',d.experimentNo);course('Experiment Name:',d.experimentName)}y+=7.8;
  if(type==='assignment'){labeledBox(d.topic||'Enter your topic',4.15,navy,'bold',2,2.1);y+=7.5}
